@@ -279,6 +279,12 @@ const CSS = `
 }
 .dart-ctrl-dot{width:6px;height:6px;border-radius:50%;background:#e84870;box-shadow:0 0 6px #e84870}
 .dart-ctrl-dot.is-off{background:#64748b;box-shadow:none}
+@media (max-width:600px){
+  .dart-ctrl-wrap{right:12px;bottom:12px}
+  .dart-ctrl-toggle{padding:7px 12px 7px 10px;font-size:10.5px;gap:7px;letter-spacing:.8px}
+  .dart-ctrl-icon-wrap{width:19px;height:19px}
+  .dart-ctrl-icon{font-size:11px}
+}
 .dart-ctrl-panel{width:210px;padding:10px;border-radius:12px;border:1px solid rgba(232,72,112,.36);background:rgba(12,8,15,.94);backdrop-filter:blur(14px);box-shadow:0 16px 36px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:6px}
 .dart-ctrl-title{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#e884a4;text-transform:uppercase;margin:0 0 4px 2px}
 .dart-ctrl-btn{width:100%;text-align:left;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#f3ece6;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s}

@@ -66,14 +66,11 @@ export default function Connect({ items = [] }) {
     if (!el) return
     const target = el.closest('section') || el
 
-    let t1 = null
-
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setCardsLocked(true)
-          setSignalPhase('searching')
-          t1 = setTimeout(() => setSignalPhase('established'), 800)
+          setSignalPhase('established')
           io.disconnect()
         }
       },
@@ -84,7 +81,6 @@ export default function Connect({ items = [] }) {
 
     return () => {
       io.disconnect()
-      if (t1) clearTimeout(t1)
     }
   }, [])
 

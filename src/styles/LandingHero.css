@@ -141,7 +141,7 @@
 
 .cinema-main-title {
   font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
-  font-size: clamp(4.6rem, 15vw, 10.5rem);
+  font-size: clamp(3.2rem, 14vw, 10.5rem);
   line-height: 0.85;
   font-weight: 400;
   letter-spacing: 0.05em;

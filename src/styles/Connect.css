@@ -376,48 +376,30 @@
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   pointer-events: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-@keyframes connectCardLockIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  transition:
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--ch-idx, 0) * 80ms),
+    opacity 0.42s ease calc(var(--ch-idx, 0) * 80ms),
+    filter 0.35s ease,
+    border-color 0.28s ease,
+    box-shadow 0.35s ease;
+  will-change: transform, opacity;
 }
 
 .cards-locked .control-module-card {
-  pointer-events: auto;
-  will-change: transform, opacity;
-  animation: connectCardLockIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--ch-idx, 0) * 85ms) both;
-}
-
-/* Once locked in & established, release animation fill so Project-card hover float works cleanly */
-.cards-locked.phase-established .control-module-card {
-  animation: none;
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition:
-    transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.4s ease,
-    filter 0.4s ease,
-    border-color 0.35s ease,
-    box-shadow 0.42s ease;
-  will-change: transform, opacity, filter;
+  pointer-events: auto;
 }
 
-/* Focus Siblings + Hover Float matching Project cards */
-.cards-locked.phase-established .control-transceiver-grid:hover .control-module-card:not(:hover) {
+/* Focus Siblings + Hover Float matching Project cards (instant 0ms delay on hover) */
+.cards-locked .control-transceiver-grid:hover .control-module-card:not(:hover) {
   opacity: 0.65;
   filter: blur(1px) saturate(0.75);
   transform: scale(0.98);
+  transition-delay: 0ms;
 }
 
-.cards-locked.phase-established .control-module-card:hover {
+.cards-locked .control-module-card:hover {
   transform: translateY(-10px) scale(1.03);
   border-color: rgba(255, 70, 95, 0.55);
   border-left-color: #e50914;
@@ -425,6 +407,7 @@
     0 28px 56px -12px rgba(0, 0, 0, 0.88),
     0 0 38px -6px rgba(229, 9, 20, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition-delay: 0ms;
   z-index: 3;
 }
 
@@ -432,11 +415,15 @@
   opacity: 0;
   transform: translate3d(0, 12px, 0);
   pointer-events: none;
+  transition:
+    opacity 0.42s ease 300ms,
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) 300ms;
 }
 
 .cards-locked .connect-availability-bar {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
-  animation: connectCardLockIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
 }
 
 .control-module-card:hover {
@@ -700,7 +687,22 @@
   }
 
   .connect-character-slot {
-    max-width: 280px;
+    max-width: 240px;
+  }
+
+  .connect-character-slot .character-look-stage {
+    transform: scale(1.04);
+    transform-origin: center center;
+  }
+
+  .radio-signal-console {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .signal-status-label {
+    font-size: 9.5px;
+    letter-spacing: 0.6px;
   }
 
   #connect {

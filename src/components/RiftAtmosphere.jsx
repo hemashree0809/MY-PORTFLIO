@@ -273,6 +273,8 @@ export default function RiftAtmosphere({
 
     resize()
     window.addEventListener('resize', resize, { passive: true })
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null
+    ro?.observe(container)
 
     let rafId = null
     let inView = false
@@ -382,6 +384,7 @@ export default function RiftAtmosphere({
 
     return () => {
       io.disconnect()
+      ro?.disconnect()
       window.removeEventListener('resize', resize)
       if (rafId) cancelAnimationFrame(rafId)
       if (gl) {
