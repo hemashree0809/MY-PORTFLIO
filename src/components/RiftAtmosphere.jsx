@@ -50,7 +50,7 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 uv = v_uv;
     float aspect = u_res.x / max(1.0, u_res.y);
-    vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+    vec2 p = (uv - 0.5) * vec2(max(aspect, 0.85), 1.0);
 
     // Subtle parallax response near the dimensional boundary
     vec2 mOffset = (u_mouse - 0.5) * vec2(aspect, 1.0);

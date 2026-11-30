@@ -280,7 +280,7 @@ const CSS = `
 .dart-ctrl-dot{width:6px;height:6px;border-radius:50%;background:#e84870;box-shadow:0 0 6px #e84870}
 .dart-ctrl-dot.is-off{background:#64748b;box-shadow:none}
 @media (max-width:600px){
-  .dart-ctrl-wrap{right:12px;bottom:12px}
+  .dart-ctrl-wrap{right:12px;bottom:44px}
   .dart-ctrl-toggle{padding:7px 12px 7px 10px;font-size:10.5px;gap:7px;letter-spacing:.8px}
   .dart-ctrl-icon-wrap{width:19px;height:19px}
   .dart-ctrl-icon{font-size:11px}
