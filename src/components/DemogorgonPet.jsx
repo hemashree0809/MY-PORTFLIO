@@ -144,7 +144,7 @@ const CSS = `
 @keyframes boxgone{0%{transform:none;opacity:1}30%{transform:scale(1.08,.9)}100%{transform:translateY(24px) scale(.1) rotate(-14deg);opacity:0}}
 
 /* Modern Floating Glassmorphic Speech Bubble */
-.mdg-bubble{position:fixed;left:0;top:0;display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:255px;padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(22,12,24,.94),rgba(10,7,14,.92));border:1px solid rgba(232,72,112,.48);color:#f3ece6;font:500 12.5px/1.35 'Inter',system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.015em;box-shadow:0 12px 30px rgba(0,0,0,.72),0 0 18px rgba(210,35,85,.24),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.mdg-bubble{position:fixed;left:0;top:0;display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:min(255px,calc(100vw - 24px));padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(22,12,24,.94),rgba(10,7,14,.92));border:1px solid rgba(232,72,112,.48);color:#f3ece6;font:500 12.5px/1.35 'Inter',system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.015em;box-shadow:0 12px 30px rgba(0,0,0,.72),0 0 18px rgba(210,35,85,.24),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .2s ease}
 .mdg-bubble:before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0;background:#ff3b6b;box-shadow:0 0 8px #ff3b6b;animation:mdgDot 1.6s ease-in-out infinite}
 .mdg-bubble.on{opacity:1;animation:mdgMsgIn .32s cubic-bezier(.22,1.35,.36,1)}
 @keyframes mdgMsgIn{0%{opacity:0;filter:blur(4px);margin-top:8px}100%{opacity:1;filter:blur(0);margin-top:0}}
@@ -1317,7 +1317,8 @@ class DartController {
     const cx = window.innerWidth / 2,
       cy = window.innerHeight - 40 * this.s
     this.boxCls('gone')
-    for (let i = 0; i < 14; i++) {
+    const poofCount = window.innerWidth <= 768 ? 6 : 14
+    for (let i = 0; i < poofCount; i++) {
       const d = document.createElement('div'),
         z = rand(6, 14),
         an = rand(0, 6.28),

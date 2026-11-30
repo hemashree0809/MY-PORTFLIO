@@ -61,12 +61,10 @@
   transform: translate(-50%, -20%);
   width: clamp(260px, 34vw, 440px);
   height: clamp(260px, 34vw, 440px);
-  background: radial-gradient(
-    circle at center,
-    rgba(229, 9, 20, 0.16) 0%,
-    rgba(180, 0, 10, 0.07) 48%,
-    transparent 72%
-  );
+  background: radial-gradient(circle at center,
+      rgba(229, 9, 20, 0.16) 0%,
+      rgba(180, 0, 10, 0.07) 48%,
+      transparent 72%);
   filter: blur(55px);
   z-index: 0;
   pointer-events: none;
@@ -392,14 +390,12 @@
   left: 6%;
   right: 6%;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 30, 45, 0.75),
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 30, 45, 0.75),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 30, 45, 0.75),
+      rgba(255, 255, 255, 0.95),
+      rgba(255, 30, 45, 0.75),
+      transparent);
   box-shadow: 0 0 14px rgba(255, 30, 45, 0.75);
   opacity: 0.55;
   pointer-events: none;
@@ -414,12 +410,10 @@
   transform: translate(-50%, 0);
   width: 88%;
   height: 72%;
-  background: radial-gradient(
-    circle at center,
-    rgba(229, 9, 20, 0.28) 0%,
-    rgba(180, 0, 10, 0.12) 48%,
-    transparent 74%
-  );
+  background: radial-gradient(circle at center,
+      rgba(229, 9, 20, 0.28) 0%,
+      rgba(180, 0, 10, 0.12) 48%,
+      transparent 74%);
   filter: blur(48px);
   z-index: 0;
   pointer-events: none;
@@ -431,6 +425,7 @@
     opacity: 0.55;
     transform: translate(-50%, 0) scale(0.96);
   }
+
   100% {
     opacity: 0.95;
     transform: translate(-50%, -6px) scale(1.05);
@@ -446,16 +441,14 @@
   max-height: min(65vh, 500px);
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.8))
-          drop-shadow(0 0 50px rgba(229, 9, 20, 0.22));
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 50px rgba(229, 9, 20, 0.22));
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
   will-change: transform;
 }
 
 .home-avatar-frame:hover .home-avatar-img {
   transform: translateY(-5px) scale(1.02);
-  filter: drop-shadow(0 22px 46px rgba(0, 0, 0, 0.88))
-          drop-shadow(0 0 65px rgba(229, 9, 20, 0.38));
+  filter: drop-shadow(0 22px 46px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 65px rgba(229, 9, 20, 0.38));
 }
 
 /* ==========================================================================
@@ -477,10 +470,15 @@
 }
 
 @keyframes flash {
-  0%, 88%, 100% {
+
+  0%,
+  88%,
+  100% {
     opacity: 0.1;
   }
-  90%, 94% {
+
+  90%,
+  94% {
     opacity: 0.9;
   }
 }
@@ -571,5 +569,16 @@
   .bolt {
     right: 8vw;
     height: 24%;
+  }
+
+  .cta-buttons-row {
+    gap: 10px;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 12.5px;
   }
 }

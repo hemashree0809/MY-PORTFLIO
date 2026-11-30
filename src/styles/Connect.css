@@ -677,6 +677,25 @@
   .availability-sep {
     display: none;
   }
+
+  .control-module-card {
+    min-width: 0;
+  }
+
+  .channel-action-link,
+  .copy-email-btn {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (hover: none) {
+  .cards-locked .control-transceiver-grid:hover .control-module-card:not(:hover) {
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (max-width: 900px),

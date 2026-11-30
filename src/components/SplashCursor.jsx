@@ -6,6 +6,10 @@ export default function SplashCursor() {
   const canvasRef = useRef(null)
 
   useEffect(() => {
+    const isTouchOrMobile =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768
+    if (isTouchOrMobile) return
+
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d', { alpha: true })
 

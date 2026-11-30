@@ -680,6 +680,32 @@
   }
 }
 
+@media (max-width: 480px) {
+  .zigzag-row {
+    margin-bottom: 32px;
+  }
+
+  .zigzag-card {
+    width: calc(100% - 36px) !important;
+    margin-left: 36px !important;
+    padding: 12px !important;
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .zigzag-row-left .zigzag-node-anchor,
+  .zigzag-row-right .zigzag-node-anchor {
+    left: 4px !important;
+  }
+
+  .zigzag-expand-btn {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 9.5px;
+  }
+}
+
 /* Accessibility / Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .zigzag-card {

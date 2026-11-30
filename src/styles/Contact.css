@@ -527,27 +527,34 @@ main+footer {
 
 @media (max-width: 768px) {
   .finale-stage {
-    padding: 72px 5vw 96px 5vw;
+    padding: 74px 5vw 112px 5vw;
   }
 
   .finale-opening-text {
-    top: 68px;
-    letter-spacing: 2.4px;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-bottom: 14px;
+    white-space: normal;
+    text-align: center;
+    letter-spacing: 2.2px;
     font-size: 10.5px;
   }
 
   .finale-coming-teaser {
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     font-size: 10px;
   }
 
   .finale-title-char {
-    font-size: clamp(2rem, 11vw, 3.6rem);
-    letter-spacing: clamp(2px, 0.8vw, 5px);
+    font-size: clamp(1.85rem, 10.5vw, 3.4rem);
+    letter-spacing: clamp(1.5px, 0.7vw, 4px);
     -webkit-text-stroke: 1.1px #d61522;
   }
 
   .finale-transmission-btn {
+    min-height: 44px;
     padding: 12px 24px;
     font-size: 12px;
     gap: 9px;
@@ -556,8 +563,10 @@ main+footer {
 
   .finale-footer {
     flex-direction: column;
+    align-items: flex-start;
     gap: 6px;
-    text-align: center;
+    text-align: left;
+    padding: 12px 138px max(12px, env(safe-area-inset-bottom, 12px)) 5vw;
   }
 }
 

@@ -937,6 +937,16 @@
    ========================================================================== */
 
 @media (max-width: 900px) {
+  #story .bg {
+    animation: none !important;
+    will-change: auto;
+    background-position: center center;
+  }
+
+  .story-spore {
+    display: none;
+  }
+
   .featured-listed-layout.ft {
     grid-template-columns: 1fr;
     gap: 12px;

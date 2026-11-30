@@ -462,7 +462,14 @@
   }
 
   .project-focus-card {
-    min-height: auto;
+    min-height: 290px;
+    aspect-ratio: auto;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .focus-action-btn {
+    min-height: 38px;
   }
 }
 

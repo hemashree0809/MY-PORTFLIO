@@ -110,6 +110,8 @@ export default function App() {
       if (!ticking) {
         rafId = requestAnimationFrame(() => {
           const innerH = window.innerHeight
+          const innerW = window.innerWidth
+          const allowParallax = innerW > 900 && !window.matchMedia('(pointer: coarse)').matches
           const thresholdY = innerH * 0.4
           let detectedSection = 'home'
 
@@ -119,8 +121,8 @@ export default function App() {
             const top = rect.top
             const bottom = rect.bottom
 
-            // Only update parallax style on sections near the viewport
-            if (top > -innerH * 1.2 && top < innerH * 1.2) {
+            // Only update parallax style on desktop sections near the viewport
+            if (allowParallax && top > -innerH * 1.2 && top < innerH * 1.2) {
               s.style.setProperty('--p', `${top}`)
             }
             if (top <= thresholdY) {
