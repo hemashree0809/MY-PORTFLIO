@@ -1,0 +1,33 @@
+/* ==========================================================================
+   THEME TOGGLE STYLING (Red vs Icy-Blue)
+   ========================================================================== */
+
+.theme-toggle-btn {
+  background: rgba(18, 20, 30, 0.8);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font: 600 12px var(--sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--red);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+  display: inline-block;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+

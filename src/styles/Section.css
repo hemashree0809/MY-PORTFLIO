@@ -1,0 +1,216 @@
+/* ==========================================================================
+   SECTION & PARALLAX BACKGROUND STYLING
+   Fluid Viewport Scaling across Desktop, Laptop, Tablet, and Mobile
+   ========================================================================== */
+
+section {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(52px, 7vh, 72px) 5vw clamp(14px, 2.2vh, 26px) 5vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: none;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.txt {
+  max-width: 540px;
+}
+
+/* Background image with subtle edge feathering (Blends edges seamlessly, no large dark overlays) */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--img), var(--fb);
+  background-size: cover;
+  background-position: center;
+  transform: translateY(calc(var(--p, 0) * -0.14px));
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+}
+
+/* Strictly remove large black overlay across sections */
+section::before {
+  display: none;
+}
+
+/* Cinematic Dark Gradient Vignette */
+section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(5, 6, 12, 0.85), rgba(5, 6, 12, 0.2) 65%, transparent);
+  pointer-events: none;
+}
+
+/* Per-Section Atmospheric Fallback Gradients */
+#home {
+  --fb: radial-gradient(60% 55% at 72% 25%, rgba(255, 30, 45, 0.55), transparent 70%),
+    linear-gradient(#10060c, #05060c);
+}
+
+#story {
+  --fb: radial-gradient(50% 60% at 85% 80%, rgba(242, 166, 75, 0.35), transparent 70%),
+    linear-gradient(#1a0e0b, #0c0707);
+}
+
+#projects {
+  --fb: radial-gradient(60% 70% at 55% 0, rgba(255, 30, 45, 0.4), transparent 70%),
+    #07080f;
+}
+
+#skills {
+  --fb: radial-gradient(70% 60% at 30% 10%, #10304f, transparent 70%),
+    linear-gradient(#071524, #050a12);
+}
+
+#certs {
+  --fb: radial-gradient(40% 50% at 70% 50%, rgba(242, 166, 75, 0.25), transparent 70%),
+    linear-gradient(#150b07, #09060a);
+}
+
+#experience {
+  --fb: radial-gradient(65% 55% at 75% 25%, rgba(229, 9, 20, 0.35), transparent 70%),
+    linear-gradient(#0c0814, #05060c);
+}
+
+#education {
+  --fb: radial-gradient(65% 55% at 30% 25%, rgba(229, 9, 20, 0.4), transparent 70%),
+    linear-gradient(#140810, #06050b);
+}
+
+#connect {
+  --fb: radial-gradient(60% 60% at 30% 65%, rgba(229, 9, 20, 0.32), transparent 70%),
+    linear-gradient(#080611, #05060c);
+}
+
+#contact {
+  --fb: radial-gradient(70% 55% at 60% 15%, rgba(255, 30, 45, 0.5), transparent 70%),
+    linear-gradient(#12050c, #04050a);
+}
+
+/* ==========================================================================
+   PAGE SIZE & VIEWPORT ADAPTATIONS
+   ========================================================================== */
+
+/* Laptop screens with constrained height (e.g., 1366x768, 1440x900) */
+@media (max-height: 820px) and (min-width: 901px) {
+  section {
+    padding: clamp(48px, 6vh, 60px) 4.5vw clamp(10px, 1.6vh, 18px) 4.5vw;
+  }
+}
+
+/* Mobile & Tablet Devices or Ultra-compact Heights: Allow natural height and scrolling */
+@media (max-width: 900px),
+(max-height: 700px) {
+  section {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(56px, 8vh, 72px) 4.5vw clamp(20px, 3vh, 32px) 4.5vw !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  section::after {
+    background: rgba(5, 6, 12, 0.75);
+  }
+}
+
+/* ==========================================================================
+   DIRECTIONAL SCROLL CHOREOGRAPHY (All Pages Rising Slowly From Bottom)
+   Smooth cinematic rise matching the Journal page standard
+   ========================================================================== */
+
+/* 1. SCROLL-BELOW: When waiting below, section content waits down */
+#records.scroll-below .records-layout-container,
+#records:not(.scroll-active):not(.scroll-above) .records-layout-container,
+#projects.scroll-below .projects-layout-container,
+#projects:not(.scroll-active):not(.scroll-above) .projects-layout-container,
+#skills.scroll-below .skills-layout-container,
+#skills:not(.scroll-active):not(.scroll-above) .skills-layout-container,
+#certs.scroll-below .certs-fly-header,
+#certs:not(.scroll-active):not(.scroll-above) .certs-fly-header,
+#contact.scroll-below .finale-center-composition,
+#contact:not(.scroll-active):not(.scroll-above) .finale-center-composition {
+  opacity: 0 !important;
+  transform: translateY(85px) scale(0.96) !important;
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* 2. SCROLL-ACTIVE: Smoothly rises from down into place when page reaches viewport */
+#records.scroll-active .records-layout-container,
+#projects.scroll-active .projects-layout-container,
+#skills.scroll-active .skills-layout-container,
+#certs.scroll-active .certs-fly-header,
+#contact.scroll-active .finale-center-composition {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* 3. SCROLL-ABOVE: When scrolling up past the page, content drifts up and dims */
+#home.scroll-above .hero-layout,
+#records.scroll-above .records-layout-container,
+#projects.scroll-above .projects-layout-container,
+#skills.scroll-above .skills-layout-container,
+#certs.scroll-above .certs-fly-header,
+#contact.scroll-above .finale-center-composition {
+  opacity: 0.45 !important;
+  transform: translateY(-40px) scale(0.985) !important;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #records .records-layout-container,
+  #projects .projects-layout-container,
+  #skills .skills-layout-container,
+  #certs .certs-fly-header,
+  #contact .finale-center-composition,
+  #home .hero-layout {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+}

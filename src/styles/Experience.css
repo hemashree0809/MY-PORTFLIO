@@ -1,0 +1,363 @@
+/* ==========================================================================
+   EXPERIENCE SECTION STYLING (Vertical Interactive Timeline — Hawkins Missions)
+   Locked 1:1 Spine Alignment, Zero Navbar Overlap, Full Content Visibility
+   ========================================================================== */
+
+#experience {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(60px, 8.5vh, 78px) 5vw clamp(16px, 2.5vh, 24px) 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: #07060d;
+  position: relative;
+}
+
+/* Subtle sleek scrollbar for when height is tight */
+#experience::-webkit-scrollbar {
+  width: 5px;
+}
+
+#experience::-webkit-scrollbar-track {
+  background: rgba(7, 6, 13, 0.4);
+}
+
+#experience::-webkit-scrollbar-thumb {
+  background: rgba(229, 9, 20, 0.35);
+  border-radius: 4px;
+}
+
+#experience::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 9, 20, 0.7);
+}
+
+#experience .bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: contrast(1.08) saturate(1.15) brightness(1.03);
+  image-rendering: -webkit-optimize-contrast;
+  transform: none !important;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+}
+
+#experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(7, 6, 13, 0.94) 0%,
+      rgba(7, 6, 13, 0.65) 45%,
+      rgba(7, 6, 13, 0.12) 75%,
+      transparent 100%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 20px,
+      black calc(100% - 20px),
+      transparent 100%);
+}
+
+#experience .wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+/* LEFT-ALIGNED TIMELINE CONTAINER (Leaves Elevator Cage on Right Visible) */
+.experience-layout-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.experience-content-wrap {
+  width: 100%;
+  max-width: 650px;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.experience-header-block {
+  margin-bottom: clamp(4px, 0.8vh, 8px);
+}
+
+.experience-sub-text {
+  font-size: clamp(12px, 1vw, 13.5px);
+  color: #a1a1aa;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* ==========================================================================
+   VERTICAL INTERACTIVE TIMELINE
+   ========================================================================== */
+
+.vertical-timeline-wrapper {
+  position: relative;
+  margin-top: clamp(6px, 1.1vh, 10px);
+  padding-left: 32px;
+  width: 100%;
+}
+
+/* GLOWING CONTINUOUS TIMELINE SPINE (Aligned at x = 12px) */
+.vertical-timeline-spine {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 11px;
+  width: 2px;
+  background: linear-gradient(180deg,
+      rgba(229, 9, 20, 0.8) 0%,
+      rgba(229, 9, 20, 0.95) 50%,
+      rgba(229, 9, 20, 0.4) 100%);
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+.timeline-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 9px);
+}
+
+/* INDIVIDUAL TIMELINE ROW */
+.timeline-entry-row {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+}
+
+/* TIMELINE NODE ANCHOR (Locked 1:1 on Spine: left = -32px, width = 24px -> center = 12px) */
+.timeline-node-anchor {
+  position: absolute;
+  left: -32px;
+  top: 8px;
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.timeline-node-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0f0a14;
+  border: 2px solid rgba(229, 9, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.dot-inner-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9ca3af;
+  transition: all 0.25s ease;
+}
+
+.dot-pulse-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+.timeline-step-index {
+  font-family: monospace;
+  font-size: 8px;
+  color: #71717a;
+  margin-top: 2px;
+  letter-spacing: 0.8px;
+}
+
+/* ACTIVE / HOVER STATE ON NODE */
+.timeline-entry-row:hover .timeline-node-dot,
+.entry-active .timeline-node-dot {
+  border-color: #E50914;
+  background: #25060a;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.65);
+  transform: scale(1.12);
+}
+
+.timeline-entry-row:hover .dot-inner-core,
+.entry-active .dot-inner-core {
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
+}
+
+.entry-active .dot-pulse-ring {
+  border-color: rgba(229, 9, 20, 0.5);
+  animation: nodeRingPulse 2s infinite;
+}
+
+@keyframes nodeRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* TIMELINE CARD CONTENT */
+.timeline-card {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(18, 14, 26, 0.88), rgba(9, 8, 14, 0.94));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 9, 20, 0.2);
+  border-left: 3px solid rgba(229, 9, 20, 0.35);
+  border-radius: 8px;
+  padding: clamp(7px, 1vh, 9px) clamp(10px, 1.2vw, 14px);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-entry-row:hover .timeline-card,
+.entry-active .timeline-card {
+  border-color: rgba(229, 9, 20, 0.65);
+  border-left: 3px solid #E50914;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(229, 9, 20, 0.2);
+  transform: translateX(2px);
+}
+
+.timeline-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.timeline-period-pill {
+  font-family: var(--sans), sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.timeline-status-badge {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #71717a;
+  letter-spacing: 0.8px;
+}
+
+.entry-active .timeline-status-badge {
+  color: #34d399;
+}
+
+.timeline-role-title {
+  font-family: var(--sans), sans-serif;
+  font-size: clamp(12.5px, 1.05vw, 14px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 1px 0;
+}
+
+.timeline-company-name {
+  font-size: 10.5px;
+  color: #d1d5db;
+  margin: 0 0 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.timeline-description-text {
+  font-size: 10.5px;
+  color: #a1a1aa;
+  line-height: 1.35;
+  margin: 0 0 5px 0;
+}
+
+.timeline-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.timeline-tag-chip {
+  padding: 1.5px 6.5px;
+  font-size: 9px;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 900px) {
+  .experience-content-wrap {
+    max-width: 100%;
+  }
+
+  #experience::after {
+    background: rgba(7, 6, 13, 0.9);
+  }
+}
+
+@media (max-width: 900px),
+(max-height: 720px) {
+  #experience {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(58px, 8.5vh, 76px) 4.5vw clamp(20px, 3vh, 32px) 4.5vw !important;
+  }
+
+  #experience .wrap {
+    max-height: none !important;
+  }
+}

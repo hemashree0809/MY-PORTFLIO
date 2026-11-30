@@ -1,0 +1,131 @@
+/* ==========================================================================
+   STRANGER THINGS CURTAIN LOADER STYLING
+   Adapted from Effects set 5.html #ld implementation
+   ========================================================================== */
+
+#stranger-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  user-select: none;
+}
+
+#stranger-loader.go {
+  pointer-events: none;
+}
+
+/* Split Curtains: Top and Bottom */
+.loader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: radial-gradient(circle at center, #120914 0%, #06070b 100%);
+  transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: transform;
+  z-index: 1;
+}
+
+.loader-top {
+  top: 0;
+  border-bottom: 2px solid #ff1e2d;
+  box-shadow: 0 0 25px rgba(255, 30, 45, 0.5);
+}
+
+.loader-bottom {
+  bottom: 0;
+  border-top: 2px solid #ff1e2d;
+  box-shadow: 0 0 25px rgba(255, 30, 45, 0.5);
+}
+
+/* Exit Curtain Parting Movement */
+#stranger-loader.go .loader-top {
+  transform: translateY(-100%);
+}
+
+#stranger-loader.go .loader-bottom {
+  transform: translateY(100%);
+}
+
+/* Central Counter Display */
+.loader-center-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#stranger-loader.go .loader-center-content {
+  opacity: 0;
+}
+
+.loader-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: clamp(10px, 1.2vw, 12px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ff3b30;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.loader-beacon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff1e2d;
+  box-shadow: 0 0 8px #ff1e2d;
+  animation: beaconPulse 1.4s infinite;
+}
+
+.loader-counter-number {
+  font-family: var(--disp), 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(5.5rem, 20vw, 12rem);
+  line-height: 0.85;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 25px rgba(255, 30, 45, 0.8),
+    0 0 55px rgba(229, 9, 20, 0.4),
+    0 4px 18px rgba(0, 0, 0, 0.95);
+  margin: 10px 0;
+}
+
+.loader-status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: clamp(9.5px, 1.1vw, 11px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.loader-status-dim {
+  color: #71717a;
+}
+
+.loader-status-accent {
+  color: #34d399;
+  font-weight: 700;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #stranger-loader {
+    display: none !important;
+  }
+}

@@ -1,0 +1,1001 @@
+/* ==========================================================================
+   ABOUT / JOURNEY SECTION STYLING (Featured and Listed Layout)
+   Adapted from Cards lab 2.html with Stranger Things Aesthetics
+   Centered, Full-Width, Smooth Rounded Modern Cards
+   ========================================================================== */
+
+#story {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(14px, 2.2vh, 26px) clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: #07080f;
+  position: relative;
+}
+
+#story .bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  filter: contrast(1.08) saturate(1.15) brightness(1.04);
+  image-rendering: -webkit-optimize-contrast;
+  animation: storyBgCinemaDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+}
+
+@keyframes storyBgCinemaDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.032) translate3d(-6px, -4px, 0);
+  }
+
+  100% {
+    transform: scale(1.048) translate3d(-3px, 5px, 0);
+  }
+}
+
+/* ==========================================================================
+   AMBIENT HAWKINS ATMOSPHERE (Living Scanline, Spores & Light Aura)
+   ========================================================================== */
+
+.story-atmosphere-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.story-alphabet-glow {
+  position: absolute;
+  top: 15%;
+  right: 6%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 60, 80, 0.14) 0%, rgba(242, 166, 75, 0.08) 45%, transparent 70%);
+  filter: blur(40px);
+  animation: lightsAuraBreathe 6.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes lightsAuraBreathe {
+  0% {
+    transform: scale(0.9) translate3d(0, 0, 0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.1) translate3d(-10px, 8px, 0);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1) translate3d(8px, -6px, 0);
+    opacity: 0.6;
+  }
+}
+
+.story-spores-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.story-spore {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.story-spore.sp-1 {
+  width: 3.5px;
+  height: 3.5px;
+  left: 14%;
+  bottom: -20px;
+  background: #ff2a55;
+  box-shadow: 0 0 10px #ff003c;
+  animation: sporeDrift 11s linear infinite;
+}
+
+.story-spore.sp-2 {
+  width: 2.5px;
+  height: 2.5px;
+  left: 28%;
+  bottom: -20px;
+  background: #f2a64b;
+  box-shadow: 0 0 8px #f2a64b;
+  animation: sporeDrift 14s linear 2s infinite;
+}
+
+.story-spore.sp-3 {
+  width: 4px;
+  height: 4px;
+  left: 45%;
+  bottom: -20px;
+  background: #ff476d;
+  box-shadow: 0 0 12px #ff003c;
+  animation: sporeDrift 13s linear 4.5s infinite;
+}
+
+.story-spore.sp-4 {
+  width: 2px;
+  height: 2px;
+  left: 62%;
+  bottom: -20px;
+  background: #ffe4e6;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.8);
+  animation: sporeDrift 16s linear 1s infinite;
+}
+
+.story-spore.sp-5 {
+  width: 3px;
+  height: 3px;
+  left: 78%;
+  bottom: -20px;
+  background: #ff003c;
+  box-shadow: 0 0 9px #ff003c;
+  animation: sporeDrift 12s linear 3s infinite;
+}
+
+.story-spore.sp-6 {
+  width: 2.5px;
+  height: 2.5px;
+  left: 88%;
+  bottom: -20px;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+  animation: sporeDrift 15s linear 6s infinite;
+}
+
+.story-spore.sp-7 {
+  width: 3px;
+  height: 3px;
+  left: 36%;
+  bottom: -20px;
+  background: #ff2a55;
+  box-shadow: 0 0 9px #ff003c;
+  animation: sporeDrift 17s linear 7s infinite;
+}
+
+@keyframes sporeDrift {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-50vh) translateX(24px);
+    opacity: 0.95;
+  }
+
+  85% {
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(-18px);
+    opacity: 0;
+  }
+}
+
+@media (min-aspect-ratio: 16/9) {
+  #story .bg {
+    background-position: right center;
+  }
+}
+
+/* Restored original cinematic edge overlay: removes heavy black radial darkening, restores full image visibility */
+#story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(7, 8, 15, 0.88) 0%,
+      rgba(7, 8, 15, 0.62) 48%,
+      rgba(7, 8, 15, 0.18) 75%,
+      transparent 100%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+}
+
+#story .wrap {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-height: 100%;
+}
+
+/* Centered deck container that fills the page symmetrically */
+.editorial-layout-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.editorial-content-deck {
+  width: 100%;
+  max-width: 1380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* Section Masthead: Centered Title & Badge Stack */
+.editorial-masthead {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+}
+
+.editorial-masthead .hero-series-badge {
+  justify-content: center;
+  margin-bottom: clamp(4px, 0.8vh, 8px);
+}
+
+.editorial-masthead .hero-title-group {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.editorial-masthead .hero-greeting-tag {
+  margin: 0 0 2px 0;
+}
+
+.editorial-masthead .hero-subtitle-bar {
+  justify-content: center;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   FEATURED AND LISTED LAYOUT (Adapted from Cards lab 2.html)
+   Ultra-Smooth Squircle Curves, Animated Glassmorphism & Modern Micro-Interactions
+   ========================================================================== */
+
+.featured-listed-layout.ft {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: stretch;
+  text-align: left;
+}
+
+/* 1. Large Featured Card (.big-c) - Ultra-Smooth Animated Glass Capsule */
+.card-featured.big-c {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(20, 15, 30, 0.82) 0%, rgba(11, 8, 18, 0.92) 100%);
+  border: 1px solid rgba(255, 0, 60, 0.28);
+  border-radius: 28px;
+  padding: clamp(20px, 2.4vh, 28px) clamp(22px, 2.2vw, 32px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 20px rgba(255, 0, 60, 0.08);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: cardAuraPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes cardAuraPulse {
+  0% {
+    border-color: rgba(255, 0, 60, 0.24);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 18px rgba(255, 0, 60, 0.06);
+  }
+
+  100% {
+    border-color: rgba(255, 0, 60, 0.42);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 30px rgba(255, 0, 60, 0.16);
+  }
+}
+
+/* Subtle Animated Glass Shimmer Sweep across the card */
+.card-featured.big-c::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.03) 47%,
+      rgba(255, 0, 60, 0.09) 50%,
+      rgba(255, 255, 255, 0.03) 53%,
+      transparent 68%);
+  transform: rotate(25deg) translateY(-120%);
+  animation: cardShimmerSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes cardShimmerSweep {
+
+  0%,
+  65% {
+    transform: rotate(25deg) translateY(-120%);
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(25deg) translateY(120%);
+    opacity: 0;
+  }
+}
+
+.card-featured.big-c:hover {
+  border-color: rgba(255, 0, 60, 0.65);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 32px rgba(255, 0, 60, 0.22);
+  transform: translateY(-4px) scale(1.008);
+}
+
+/* Ambient Radial Backlight Glow */
+.card-ambient-glow {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 0, 60, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.featured-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ff003c;
+  background: rgba(255, 0, 60, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 0, 60, 0.32);
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(255, 0, 60, 0.15);
+}
+
+.featured-tag-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff003c;
+  box-shadow: 0 0 8px #ff003c;
+  animation: masterPulseDot 1.5s infinite;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.featured-stamp {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+}
+
+/* Elegant Luminous Fading Dividers */
+.featured-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 60, 0.35) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 0, 60, 0.35) 75%, transparent 100%);
+  margin: clamp(8px, 1.2vh, 12px) 0;
+  border: none;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-divider.footer-div {
+  margin: clamp(6px, 1vh, 10px) 0 clamp(8px, 1.2vh, 12px) 0;
+}
+
+.featured-body {
+  position: relative;
+  z-index: 1;
+}
+
+.featured-heading {
+  font-size: clamp(1.3rem, 1.6vw, 1.62rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 clamp(6px, 1vh, 9px) 0;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+}
+
+.featured-synopsis {
+  font-size: clamp(13px, 1.02vw, 14.5px);
+  line-height: 1.62;
+  color: #cbd5e1;
+  margin: 0 0 clamp(8px, 1.2vh, 14px) 0;
+}
+
+/* Floating Glass Pullquote */
+.featured-pullquote {
+  position: relative;
+  margin: 0 0 clamp(6px, 1vh, 10px) 0;
+  padding: 12px 20px 12px 24px;
+  background: linear-gradient(135deg, rgba(255, 0, 60, 0.08) 0%, rgba(22, 14, 28, 0.45) 100%);
+  border-left: 3px solid #ff003c;
+  border-radius: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.card-featured.big-c:hover .featured-pullquote {
+  background: linear-gradient(135deg, rgba(255, 0, 60, 0.12) 0%, rgba(26, 14, 30, 0.55) 100%);
+  border-left-color: #ff2a55;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 0, 60, 0.1);
+}
+
+.featured-quote-mark {
+  position: absolute;
+  top: -4px;
+  left: 6px;
+  font-size: 20px;
+  color: rgba(255, 0, 60, 0.4);
+  font-family: serif;
+}
+
+.featured-quote-text {
+  font-size: clamp(12.5px, 0.98vw, 13.5px);
+  font-style: italic;
+  line-height: 1.48;
+  color: #ffe4e6;
+  margin: 0 0 3px 0;
+}
+
+.featured-quote-author {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-style: normal;
+  letter-spacing: 0.8px;
+  color: #94a3af;
+}
+
+.featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  color: #9ca3af;
+  letter-spacing: 0.6px;
+}
+
+.featured-byline-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff003c;
+  box-shadow: 0 0 6px rgba(255, 0, 60, 0.7);
+}
+
+.featured-archival-stamp {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   2. Listed Cards Stack (.fl with .row) - Interactive Floating Glass Capsules
+   ========================================================================== */
+
+.listed-cards-stack.fl {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vh, 18px);
+  justify-content: space-between;
+}
+
+.card-listed-row.row {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 18px);
+  align-items: center;
+  padding: clamp(14px, 1.8vh, 18px) clamp(16px, 1.8vw, 22px);
+  background: linear-gradient(135deg, rgba(20, 15, 28, 0.78) 0%, rgba(11, 9, 18, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* Glowing Neon Left Indicator Tab */
+.card-listed-row.row::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: #ff003c;
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px #ff003c;
+}
+
+.card-listed-row.row:hover {
+  transform: translateX(10px) translateY(-2px);
+  border-color: rgba(255, 0, 60, 0.55);
+  background: linear-gradient(135deg, rgba(32, 18, 38, 0.88) 0%, rgba(18, 11, 24, 0.95) 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 0, 60, 0.18);
+}
+
+.card-listed-row.row:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Circular Glowing Aperture Thumbnail */
+.listed-thumb.th {
+  flex: 0 0 clamp(50px, 4.4vw, 58px);
+  height: clamp(50px, 4.4vw, 58px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 0, 60, 0.22) 0%, rgba(20, 10, 20, 0.85) 100%);
+  border: 1px solid rgba(255, 0, 60, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff003c;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 0, 60, 0.12);
+}
+
+.card-listed-row.row:hover .listed-thumb {
+  background: radial-gradient(circle at 35% 35%, rgba(255, 0, 60, 0.4) 0%, rgba(30, 10, 25, 0.95) 100%);
+  border-color: #ff003c;
+  transform: scale(1.1) rotate(6deg);
+  box-shadow: 0 0 18px rgba(255, 0, 60, 0.5), inset 0 0 14px rgba(255, 0, 60, 0.25);
+}
+
+.listed-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.listed-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+}
+
+.listed-roman {
+  color: #ff003c;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.listed-sep {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.listed-tag {
+  color: #a1a1aa;
+  letter-spacing: 0.5px;
+}
+
+.listed-year {
+  margin-left: auto;
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 8.5px;
+}
+
+.listed-title {
+  font-size: clamp(13.5px, 1.2vw, 15.5px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 3px 0;
+  transition: color 0.25s ease;
+}
+
+.card-listed-row.row:hover .listed-title {
+  color: #ff003c;
+}
+
+/* Full Text Display - Smooth Typography */
+.listed-text {
+  font-size: clamp(12px, 0.98vw, 13.2px);
+  line-height: 1.52;
+  color: #cbd5e1;
+  margin: 0;
+  white-space: normal;
+  display: block;
+}
+
+/* Master Archival Telemetry Strip - Centered Smooth Pill */
+.editorial-telemetry-hud {
+  width: auto;
+  max-width: 980px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 20px);
+  flex-wrap: wrap;
+  margin: clamp(12px, 1.8vh, 18px) auto 0 auto;
+  padding: 8px 32px;
+  background: rgba(14, 11, 22, 0.82);
+  border: 1px solid rgba(255, 0, 60, 0.25);
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 0, 60, 0.1);
+  transition: all 0.3s ease;
+}
+
+.editorial-telemetry-hud:hover {
+  border-color: rgba(255, 0, 60, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 0, 60, 0.2);
+}
+
+/* HUD Live Radar Blip */
+.hud-live-blip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff003c;
+  display: inline-block;
+  margin-right: 6px;
+  animation: radarBlipRed 1.8s infinite;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   DIRECTIONAL SCROLL CHOREOGRAPHY (Coming from down, in place, going up)
+   Zero-Lag Synchronous Settling on Hardware Compositor
+   ========================================================================== */
+
+/* 1. SCROLL-BELOW: When at Home, Journey content waits down */
+#story.scroll-below .editorial-content-deck,
+#story:not(.scroll-active):not(.scroll-above) .editorial-content-deck {
+  opacity: 0 !important;
+  transform: translateY(85px) scale(0.96) !important;
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* 2. SCROLL-ACTIVE: Smoothly rises from down to its place when the page reaches ratio */
+#story.scroll-active .editorial-content-deck {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* 3. SCROLL-ABOVE: When scrolling up to the next page, content goes up and dims to 50% */
+#story.scroll-above .editorial-content-deck {
+  opacity: 0.5 !important;
+  transform: translateY(-40px) scale(0.985) !important;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   LIVING ORGANIC CARD MOTION (Subtle living micro-motion & gentle quiver)
+   ========================================================================== */
+
+/* Featured Card: continuous breathing pulse & gentle organic drift */
+#story.scroll-active .card-featured.big-c {
+  animation: cardAuraPulse 7s ease-in-out infinite alternate,
+    cardLivingMotionMain 6.5s ease-in-out 0.8s infinite alternate;
+}
+
+@keyframes cardLivingMotionMain {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(1.6px, -3px, 0) rotate(0.12deg);
+  }
+
+  50% {
+    transform: translate3d(-1.2px, -1.2px, 0) rotate(-0.1deg);
+  }
+
+  72% {
+    transform: translate3d(0.8px, -3.8px, 0) rotate(0.15deg);
+  }
+
+  76% {
+    /* Delicate Stranger Things electrical life micro-shake */
+    transform: translate3d(-0.6px, -3.2px, 0) rotate(0.08deg);
+  }
+
+  80% {
+    transform: translate3d(0.6px, -3.6px, 0) rotate(0.14deg);
+  }
+}
+
+/* Chapter Cards: subtle independent living micro-shake & drift */
+#story.scroll-active .card-listed-row.chap-row-1 {
+  animation: cardLifeShake1 6s ease-in-out 0.9s infinite alternate;
+}
+
+#story.scroll-active .card-listed-row.chap-row-2 {
+  animation: cardLifeShake2 6.8s ease-in-out 1.05s infinite alternate;
+}
+
+#story.scroll-active .card-listed-row.chap-row-3 {
+  animation: cardLifeShake3 7.4s ease-in-out 1.2s infinite alternate;
+}
+
+@keyframes cardLifeShake1 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  30% {
+    transform: translate3d(1.4px, -2.5px, 0);
+  }
+
+  65% {
+    transform: translate3d(-1px, 0.8px, 0);
+  }
+
+  82% {
+    /* Subtle micro-shake */
+    transform: translate3d(-0.5px, -2px, 0);
+  }
+
+  86% {
+    transform: translate3d(0.7px, -1.8px, 0);
+  }
+}
+
+@keyframes cardLifeShake2 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  28% {
+    transform: translate3d(-1.5px, -2px, 0);
+  }
+
+  62% {
+    transform: translate3d(1px, -2.8px, 0);
+  }
+
+  80% {
+    /* Subtle micro-shake */
+    transform: translate3d(0.6px, -2.2px, 0);
+  }
+
+  85% {
+    transform: translate3d(-0.5px, -2.6px, 0);
+  }
+}
+
+@keyframes cardLifeShake3 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  32% {
+    transform: translate3d(1px, 1.2px, 0);
+  }
+
+  58% {
+    transform: translate3d(-1.4px, -2.4px, 0);
+  }
+
+  84% {
+    /* Subtle micro-shake */
+    transform: translate3d(0.8px, -1px, 0);
+  }
+
+  88% {
+    transform: translate3d(-0.4px, -1.4px, 0);
+  }
+}
+
+/* Responsive, Instant Hover Override */
+#story.scroll-active .card-featured.big-c:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.008) !important;
+}
+
+#story.scroll-active .card-listed-row.row:hover {
+  animation-play-state: paused;
+  transform: translateX(10px) translateY(-2px) !important;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .featured-listed-layout.ft {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card-featured.big-c {
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+
+  .listed-cards-stack.fl {
+    gap: 10px;
+  }
+
+  .card-listed-row.row {
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+
+  .card-listed-row.row:hover {
+    transform: translateX(4px);
+  }
+
+  .card-listed-row.row .arrow {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .editorial-telemetry-hud {
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 900px),
+(max-height: 720px) {
+  #story {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(56px, 8vh, 72px) 4vw clamp(20px, 3vh, 32px) 4vw !important;
+  }
+
+  #story .wrap {
+    max-height: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card-listed-row.row,
+  .card-featured.big-c,
+  .card-listed-row.row .arrow,
+  .card-listed-row.row:hover .listed-thumb {
+    transition: none !important;
+    transform: none !important;
+  }
+}

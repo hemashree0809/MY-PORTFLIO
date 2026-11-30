@@ -1,0 +1,189 @@
+@import './theme-master.css';
+
+/* ==========================================================================
+   GLOBAL DESIGN TOKENS & SYSTEM BASE
+   Stranger Things / Hawkins Cinematic Dark Theme
+   ========================================================================== */
+
+:root {
+  /* Default Hawkins Red Theme Tokens */
+  --bg: #07080f;
+  --theme-accent: #ff003c;
+  --red: #ff003c;
+  --amber: #f2a64b;
+  --ice: #5fb4ff;
+  --line: transparent;
+  --text: #f3eeee;
+  --mute: #b9aeb3;
+  --glow: rgba(255, 0, 60, 0.65);
+  --spotlight: rgba(255, 20, 60, 0.32);
+
+  /* Typography */
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --disp: "Bebas Neue", Impact, sans-serif;
+  --hand: "Caveat", "Brush Script MT", cursive;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Theme Variant 1: Red Hawkins (Explicit) */
+[data-theme="red"] {
+  --theme-accent: #ff1e2d;
+  --red: #ff1e2d;
+  --amber: #f2a64b;
+  --glow: rgba(255, 30, 45, 0.55);
+  --spotlight: rgba(255, 60, 60, 0.28);
+}
+
+/* Theme Variant 2: Icy-Blue Upside Down */
+[data-theme="icy-blue"] {
+  --theme-accent: #5fb4ff;
+  --red: #5fb4ff;
+  --amber: #8ae4ff;
+  --glow: rgba(95, 180, 255, 0.55);
+  --spotlight: rgba(95, 180, 255, 0.28);
+  --line: #1c2b3d;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: none;
+  color-scheme: dark;
+  background: var(--bg);
+  height: 100%;
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  html {
+    scroll-snap-type: y proximity;
+    height: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.65 var(--sans);
+  overflow-x: hidden;
+  height: 100%;
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: none;
+}
+
+/* Common Typography */
+.tag {
+  color: var(--red);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.2em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  margin: 0 0 16px;
+  line-height: 1.1;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 76px);
+}
+
+h2 {
+  font-size: clamp(32px, 4.5vw, 46px);
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+.sub {
+  color: var(--mute);
+  font-size: 15px;
+  max-width: 560px;
+}
+
+/* Button UI Components */
+.btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: var(--text);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn.pri {
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 24px var(--glow);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px var(--glow);
+}
+
+/* Reveal on Scroll Animations (Safe: Visible by default so content is never hidden) */
+.rv {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .bg {
+    transform: none;
+  }
+}
+

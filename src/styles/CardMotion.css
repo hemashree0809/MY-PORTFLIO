@@ -1,0 +1,111 @@
+/* =========================================
+   PORTFOLIO CARD MOTION
+   Projects + Find Me Here
+   ========================================= */
+
+/* Animation settings */
+
+#projects {
+    --card-float-distance: 10px;
+    --card-float-duration: 4.5s;
+}
+
+#connect {
+    --card-float-distance: 5px;
+    --card-float-duration: 4s;
+}
+
+/* Continuous floating animation */
+
+@keyframes portfolioCardFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 calc(-1 * var(--card-float-distance));
+    }
+}
+
+/* Staggered entrance animation */
+
+@keyframes portfolioCardEnter {
+    from {
+        translate: 0 35px;
+    }
+
+    to {
+        translate: 0 0;
+    }
+}
+
+/* Individual card timing */
+
+#projects .project-focus-card,
+#connect .control-module-card {
+    --motion-delay: 0ms;
+}
+
+#projects .project-focus-card:nth-child(2),
+#connect .control-module-card:nth-child(2) {
+    --motion-delay: 120ms;
+}
+
+#projects .project-focus-card:nth-child(3),
+#connect .control-module-card:nth-child(3) {
+    --motion-delay: 240ms;
+}
+
+#projects .project-focus-card:nth-child(4),
+#connect .control-module-card:nth-child(4) {
+    --motion-delay: 360ms;
+}
+
+/* Animate projects when entering the section */
+
+#projects.scroll-active .project-focus-card {
+    animation:
+        portfolioCardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        portfolioCardFloat var(--card-float-duration) ease-in-out infinite;
+
+    animation-delay:
+        var(--motion-delay),
+        calc(800ms + var(--motion-delay));
+}
+
+/* Animate contact cards after radio connection */
+
+#connect.scroll-active .phase-established .control-module-card {
+    animation:
+        portfolioCardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        portfolioCardFloat var(--card-float-duration) ease-in-out infinite;
+
+    animation-delay:
+        var(--motion-delay),
+        calc(700ms + var(--motion-delay));
+}
+
+/* Pause floating when interacting with cards */
+
+#projects.scroll-active .projects-focus-row:hover .project-focus-card,
+
+#projects.scroll-active .projects-focus-row:focus-within .project-focus-card,
+
+#connect.scroll-active .control-transceiver-grid:hover .control-module-card,
+
+#connect.scroll-active .control-transceiver-grid:focus-within .control-module-card {
+    animation-play-state: running, paused;
+}
+
+/* Accessibility: respect reduced motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #projects .project-focus-card,
+    #connect .control-module-card {
+        animation: none !important;
+        translate: none !important;
+    }
+}

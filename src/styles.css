@@ -1,0 +1,24 @@
+/* ==========================================================================
+   MAIN STYLESHEET ENTRY POINT
+   Aggregates modular stylesheets for the application
+   ========================================================================== */
+
+@import './styles/global.css';
+@import './styles/cinematic-animations.css';
+@import './styles/StrangerLoader.css';
+@import './styles/ProximityText.css';
+@import './styles/WordRotator.css';
+@import './styles/Navbar.css';
+@import './styles/ThemeToggle.css';
+@import './styles/Section.css';
+@import './styles/Home.css';
+@import './styles/AvatarIntro.css';
+@import './styles/About.css';
+@import './styles/Records.css';
+@import './styles/Projects.css';
+@import './styles/Skills.css';
+@import './styles/Certificates.css';
+@import './styles/Connect.css';
+@import './styles/Contact.css';
+@import './styles/Admin.css';
+@import './styles/CardMotion.css';

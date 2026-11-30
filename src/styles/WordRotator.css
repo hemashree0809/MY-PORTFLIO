@@ -1,0 +1,62 @@
+/* ==========================================================================
+   WORD ROTATOR STYLING
+   Adapted from Effects set 5.html with Stranger Things red & dark aesthetic
+   ========================================================================== */
+
+.word-rotator-wrapper {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-family: var(--sans), 'Inter', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  margin: clamp(12px, 1.8vh, 20px) 0 clamp(10px, 1.5vh, 16px) 0;
+  line-height: 1.25;
+  color: #f3eeee;
+  flex-wrap: wrap;
+}
+
+.rotator-prefix {
+  color: #a1a1aa;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.rotator-window {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  position: relative;
+  min-width: 9ch;
+}
+
+.rotator-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.rotator-item {
+  display: block;
+  white-space: nowrap;
+  color: #ff003c;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 4px rgba(255, 0, 60, 0.35), 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* Reduced motion preference: show static first word */
+@media (prefers-reduced-motion: reduce) {
+  .rotator-track {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .word-rotator-wrapper {
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+    margin: 8px 0 10px 0;
+  }
+}

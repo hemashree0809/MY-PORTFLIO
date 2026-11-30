@@ -1,0 +1,148 @@
+/* ==========================================================================
+   PROXIMITY TEXT STYLING
+   Clean white base typography with selective letter-by-letter red/white flicker
+   ========================================================================== */
+
+.proximity-text-container {
+  display: inline;
+  cursor: default;
+  user-select: none;
+}
+
+.prox-word-wrapper {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.prox-char {
+  display: inline-block;
+  color: #ffffff;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              font-weight 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: pre;
+  will-change: transform, font-weight;
+  transform-origin: center bottom;
+  padding: 0 0.5px;
+}
+
+.prox-space {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   SELECTIVE LETTER RED-WHITE FLICKER ANIMATIONS
+   Individual letters twitch red -> white -> red -> white intermittently
+   Crisp, clean, with zero excessive glowing or bleed onto nearby wording
+   ========================================================================== */
+
+.flicker-red-a {
+  animation: letterRedFlickerA 5.2s infinite ease-in-out;
+}
+
+.flicker-red-b {
+  animation: letterRedFlickerB 6.1s infinite ease-in-out;
+}
+
+.flicker-red-c {
+  animation: letterRedFlickerC 7.3s infinite ease-in-out;
+}
+
+.flicker-red-d {
+  animation: letterRedFlickerD 5.7s infinite ease-in-out;
+}
+
+@keyframes letterRedFlickerA {
+  0%, 18%, 25%, 65%, 68.5%, 100% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  19%, 21.5% {
+    color: #ff003c;
+    text-shadow: 0 0 3px rgba(255, 0, 60, 0.45);
+  }
+  20% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  22%, 24% {
+    color: #ff003c;
+    text-shadow: 0 0 4px rgba(255, 0, 60, 0.55);
+  }
+  66%, 67.5% {
+    color: #ff003c;
+    text-shadow: 0 0 3px rgba(255, 0, 60, 0.45);
+  }
+}
+
+@keyframes letterRedFlickerB {
+  0%, 32%, 39.5%, 100% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  33%, 35% {
+    color: #ff003c;
+    text-shadow: 0 0 3px rgba(255, 0, 60, 0.45);
+  }
+  34% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  36%, 38.5% {
+    color: #ff003c;
+    text-shadow: 0 0 4px rgba(255, 0, 60, 0.55);
+  }
+}
+
+@keyframes letterRedFlickerC {
+  0%, 48%, 55.5%, 100% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  49%, 51% {
+    color: #ff003c;
+    text-shadow: 0 0 3px rgba(255, 0, 60, 0.45);
+  }
+  50% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  52%, 54.5% {
+    color: #ff003c;
+    text-shadow: 0 0 4px rgba(255, 0, 60, 0.55);
+  }
+}
+
+@keyframes letterRedFlickerD {
+  0%, 75%, 83%, 100% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  76%, 78% {
+    color: #ff003c;
+    text-shadow: 0 0 3px rgba(255, 0, 60, 0.45);
+  }
+  77% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  79%, 82% {
+    color: #ff003c;
+    text-shadow: 0 0 4px rgba(255, 0, 60, 0.55);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .prox-char {
+    transition: none !important;
+    transform: none !important;
+  }
+  .flicker-red-a,
+  .flicker-red-b,
+  .flicker-red-c,
+  .flicker-red-d {
+    animation: none !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
+}

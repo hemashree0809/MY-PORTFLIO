@@ -1,0 +1,490 @@
+/* ==========================================================================
+   SKILLS SECTION STYLING (Asymmetric Bento Grid Layout — Hawkins Lab Arsenals)
+   Balanced 4-Column Architecture: Zero Clipping, Full Visibility
+   ========================================================================== */
+
+#skills {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(60px, 8.5vh, 78px) 5vw clamp(16px, 2.5vh, 24px) 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: #070e18;
+  position: relative;
+}
+
+/* Subtle sleek scrollbar for when height is tight */
+#skills::-webkit-scrollbar {
+  width: 5px;
+}
+
+#skills::-webkit-scrollbar-track {
+  background: rgba(7, 14, 26, 0.4);
+}
+
+#skills::-webkit-scrollbar-thumb {
+  background: rgba(229, 9, 20, 0.35);
+  border-radius: 4px;
+}
+
+#skills::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 9, 20, 0.7);
+}
+
+#skills .bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  image-rendering: -webkit-optimize-contrast;
+  transform: none !important;
+}
+
+#skills::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(7, 12, 22, 0.58) 0%,
+    rgba(6, 9, 18, 0.86) 100%
+  );
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+}
+
+#skills .wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+/* FULL-WIDTH CENTERED CONTAINER */
+.skills-layout-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.skills-content-wrap {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   3-COLUMN OPPOSING VERTICAL MARQUEE STAGE
+   Columns 1 & 3 scroll upward, Column 2 scrolls downward; pauses on hover
+   ========================================================================== */
+
+.skills-marquee-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  height: clamp(410px, 66vh, 570px);
+  margin-top: clamp(10px, 1.6vh, 18px);
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.marquee-column {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vh, 18px);
+  padding-bottom: clamp(14px, 1.6vh, 18px);
+}
+
+.marquee-col-up .marquee-track {
+  animation: skillsMarqueeUp 28s linear infinite;
+}
+
+.marquee-col-down .marquee-track {
+  animation: skillsMarqueeDown 31s linear infinite;
+}
+
+.marquee-col-up-slow .marquee-track {
+  animation: skillsMarqueeUp 34s linear infinite;
+}
+
+/* Pause smoothly when hovering a column so skills & project links are easy to click */
+.marquee-column:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes skillsMarqueeUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes skillsMarqueeDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bento-card {
+  background: linear-gradient(160deg, rgba(24, 20, 38, 0.78) 0%, rgba(10, 10, 20, 0.92) 100%);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(229, 9, 20, 0.35);
+  border-radius: 16px;
+  padding: clamp(14px, 1.7vh, 18px) clamp(15px, 1.4vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Restrained mouse-reactive laboratory spotlight */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(229, 9, 20, 0.14),
+      transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card:hover {
+  border-color: rgba(229, 9, 20, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
+}
+
+.bento-tile-frontend {
+  grid-column: span 6;
+}
+
+.bento-tile-backend {
+  grid-column: span 6;
+}
+
+.bento-tile-aiml {
+  grid-column: span 6;
+}
+
+.bento-tile-db {
+  grid-column: span 5;
+}
+
+.bento-tile-tools {
+  grid-column: span 4;
+}
+
+.bento-tile-mobile {
+  grid-column: span 3;
+}
+
+.bento-tile-cs {
+  grid-column: span 7;
+}
+
+.bento-tile-extra {
+  grid-column: span 6;
+}
+
+.bento-tile-learning {
+  background: linear-gradient(175deg, rgba(22, 17, 28, 0.92), rgba(10, 9, 16, 0.96));
+  border-color: rgba(242, 166, 75, 0.26);
+}
+
+.bento-tile-learning::before {
+  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(242, 166, 75, 0.12),
+      transparent 70%);
+}
+
+.bento-tile-learning:hover {
+  border-color: rgba(242, 166, 75, 0.55);
+}
+
+/* BENTO HEADERS & LABELS */
+.bento-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.bento-badge {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.horizon-badge {
+  color: var(--amber);
+}
+
+.bento-tier {
+  font-family: monospace;
+  font-size: 8.5px;
+  color: #71717a;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.bento-title {
+  font-family: var(--sans), sans-serif;
+  font-size: clamp(12px, 1vw, 13.5px);
+  font-weight: 700;
+  color: #f3eeee;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.2px;
+  position: relative;
+  z-index: 1;
+}
+
+/* BENTO CHIPS CLUSTER WITH TECH LOGOS */
+.bento-chips-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.bento-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  letter-spacing: 0.15px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #e2e8f0;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tech-svg-icon {
+  flex-shrink: 0;
+  color: #ff4d6d;
+  opacity: 0.9;
+}
+
+.bento-chip.is-project-linked {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.bento-chip.is-project-linked:hover {
+  border-color: rgba(229, 9, 20, 0.55);
+  background: rgba(229, 9, 20, 0.12);
+  color: #ffffff;
+}
+
+.chip-proj-tag {
+  font-family: monospace;
+  font-size: 8px;
+  color: #9ca3af;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  padding-left: 5px;
+  margin-left: 1px;
+}
+
+.bento-chip.is-project-linked:hover .chip-proj-tag {
+  color: #fca5a5;
+}
+
+/* Subtle ongoing learning indicator */
+.learning-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 5px rgba(242, 166, 75, 0.7);
+  flex-shrink: 0;
+}
+
+.inline-dot {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+
+.learning-chip {
+  background: rgba(242, 166, 75, 0.08);
+  border-color: rgba(242, 166, 75, 0.24);
+  color: #fde68a;
+}
+
+.learning-chip .tech-svg-icon {
+  color: var(--amber);
+}
+
+.learning-note {
+  margin: 6px 0 0 0;
+  font-size: 9.5px;
+  color: #9ca3af;
+  font-family: monospace;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .skills-marquee-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .marquee-clone {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .skills-layout-container {
+    justify-content: center;
+  }
+
+  .skills-content-wrap {
+    max-width: 100%;
+  }
+
+  #skills::after {
+    background: rgba(7, 14, 26, 0.88);
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-marquee-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-stage {
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .marquee-clone {
+    display: none !important;
+  }
+
+
+  .bento-card,
+  .bento-card::before,
+  .bento-chip {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 900px),
+(max-height: 720px) {
+  #skills {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(58px, 8.5vh, 76px) 4.5vw clamp(20px, 3vh, 32px) 4.5vw !important;
+  }
+
+  #skills .wrap {
+    max-height: none !important;
+  }
+}

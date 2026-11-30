@@ -1,0 +1,742 @@
+/* ==========================================================================
+   CONNECT / FIND ME HERE SECTION STYLING (Hawkins Retro Radio Console)
+   ========================================================================== */
+
+#connect {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(55px, 8vh, 75px) 5vw clamp(16px, 2.5vh, 28px) 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: #06050b;
+  position: relative;
+}
+
+#connect .bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: none !important;
+  -webkit-mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+  mask-image: linear-gradient(180deg,
+      transparent 0px,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%);
+}
+
+#connect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(6, 5, 11, 0.9) 0%,
+      rgba(6, 5, 11, 0.62) 52%,
+      rgba(6, 5, 11, 0.18) 78%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+#connect .wrap {
+  width: 100%;
+  max-width: min(1380px, 100%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+}
+
+/* TWO-COLUMN CONTROL ROOM CONSOLE (Radio Console on Left, Character Look on Right) */
+.control-room-layout-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 780px) minmax(360px, 1fr);
+  gap: 0;
+  align-items: center;
+}
+
+.connect-character-slot {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1451 / 1084;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connect-character-slot .character-look-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transform: scale(1.34);
+  transform-origin: 55% 54%;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 16%, black 100%);
+  mask-image: linear-gradient(to top, transparent 0%, black 16%, black 100%);
+}
+
+.connect-character-slot .character-look-stage canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 100%;
+  display: block;
+  aspect-ratio: 1451 / 1084;
+  background: transparent;
+}
+
+.control-room-deck {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+}
+
+/* Subtle analog static pulse during searching phase */
+.radio-static-overlay {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  opacity: 0;
+  background-image: repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      transparent 1px,
+      transparent 3px);
+  transition: opacity 0.45s ease;
+}
+
+.control-room-deck.phase-searching .radio-static-overlay {
+  opacity: 0.55;
+  animation: radioStaticJitter 0.18s steps(2) infinite;
+}
+
+@keyframes radioStaticJitter {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(1px);
+  }
+
+  100% {
+    transform: translateY(-1px);
+  }
+}
+
+.control-room-header {
+  width: 100%;
+  margin-bottom: clamp(8px, 1.3vh, 12px);
+}
+
+.control-room-sub-text {
+  font-size: clamp(13px, 1.05vw, 14.5px);
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* ==========================================================================
+   RETRO RADIO SIGNAL-DETECTION CONSOLE
+   ========================================================================== */
+
+.radio-signal-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 14px;
+  background: rgba(12, 9, 19, 0.86);
+  border: 1px solid rgba(229, 9, 20, 0.28);
+  border-left: 3px solid #e50914;
+  border-radius: 8px;
+  margin-bottom: clamp(10px, 1.6vh, 16px);
+  position: relative;
+  overflow: hidden;
+}
+
+.signal-status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.console-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.console-led.is-searching {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+  animation: searchBlink 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes searchBlink {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.signal-status-label {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #34d399;
+}
+
+.phase-searching .signal-status-label {
+  color: #fbbf24;
+}
+
+/* Waveform & Radar Sweep */
+.radio-waveform-visualizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.radar-sweep-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.35), transparent);
+  transform: translateX(-30px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.phase-searching .radar-sweep-beam {
+  opacity: 1;
+  animation: radarSweep 0.9s linear infinite;
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: translateX(-25px);
+  }
+
+  100% {
+    transform: translateX(90px);
+  }
+}
+
+.wf-bar {
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(255, 77, 88, 0.7);
+  transition: height 0.3s ease, background 0.3s ease;
+}
+
+.phase-searching .wf-bar {
+  background: #f59e0b;
+  animation: waveActive 0.55s ease-in-out infinite alternate;
+}
+
+.phase-detected .wf-bar,
+.phase-established .wf-bar {
+  background: #34d399;
+  animation: waveIdle 2.2s ease-in-out infinite alternate;
+}
+
+.wf-bar.b1 {
+  animation-delay: 0ms;
+  height: 6px;
+}
+
+.wf-bar.b2 {
+  animation-delay: 90ms;
+  height: 11px;
+}
+
+.wf-bar.b3 {
+  animation-delay: 180ms;
+  height: 15px;
+}
+
+.wf-bar.b4 {
+  animation-delay: 270ms;
+  height: 9px;
+}
+
+.wf-bar.b5 {
+  animation-delay: 120ms;
+  height: 17px;
+}
+
+.wf-bar.b6 {
+  animation-delay: 240ms;
+  height: 10px;
+}
+
+.wf-bar.b7 {
+  animation-delay: 60ms;
+  height: 14px;
+}
+
+.wf-bar.b8 {
+  animation-delay: 210ms;
+  height: 8px;
+}
+
+.wf-bar.b9 {
+  animation-delay: 150ms;
+  height: 12px;
+}
+
+@keyframes waveActive {
+  0% {
+    transform: scaleY(0.45);
+  }
+
+  100% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes waveIdle {
+  0% {
+    transform: scaleY(0.7);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   COMMUNICATION CHANNELS GRID (2x2 Desktop, Responsive Mobile)
+   ========================================================================== */
+
+.control-transceiver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.4vw, 15px);
+  width: 100%;
+}
+
+.control-module-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(17, 13, 25, 0.9), rgba(9, 7, 14, 0.96));
+  border: 1px solid rgba(229, 9, 20, 0.22);
+  border-left: 3px solid rgba(229, 9, 20, 0.48);
+  border-radius: 10px;
+  padding: clamp(10px, 1.4vh, 14px) clamp(12px, 1.4vw, 16px);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@keyframes connectCardLockIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cards-locked .control-module-card {
+  pointer-events: auto;
+  will-change: transform, opacity;
+  animation: connectCardLockIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--ch-idx, 0) * 85ms) both;
+}
+
+/* Once locked in & established, release animation fill so Project-card hover float works cleanly */
+.cards-locked.phase-established .control-module-card {
+  animation: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    border-color 0.35s ease,
+    box-shadow 0.42s ease;
+  will-change: transform, opacity, filter;
+}
+
+/* Focus Siblings + Hover Float matching Project cards */
+.cards-locked.phase-established .control-transceiver-grid:hover .control-module-card:not(:hover) {
+  opacity: 0.65;
+  filter: blur(1px) saturate(0.75);
+  transform: scale(0.98);
+}
+
+.cards-locked.phase-established .control-module-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: rgba(255, 70, 95, 0.55);
+  border-left-color: #e50914;
+  box-shadow:
+    0 28px 56px -12px rgba(0, 0, 0, 0.88),
+    0 0 38px -6px rgba(229, 9, 20, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  z-index: 3;
+}
+
+.connect-availability-bar {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+}
+
+.cards-locked .connect-availability-bar {
+  pointer-events: auto;
+  animation: connectCardLockIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.control-module-card:hover {
+  border-color: rgba(229, 9, 20, 0.62);
+  border-left-color: #e50914;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), 0 0 18px rgba(229, 9, 20, 0.2);
+}
+
+/* Module Top Bar */
+.module-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.module-ch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f87171;
+}
+
+.module-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.55);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.control-module-card:hover .module-dot {
+  box-shadow: 0 0 10px #34d399;
+  transform: scale(1.15);
+}
+
+/* Small per-card waveform response on hover */
+.module-mini-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.module-mini-wave span {
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(229, 9, 20, 0.45);
+  transition: height 0.22s ease, background 0.22s ease;
+}
+
+.module-mini-wave span:nth-child(2) {
+  height: 9px;
+}
+
+.module-mini-wave span:nth-child(3) {
+  height: 6px;
+}
+
+.module-mini-wave span:nth-child(4) {
+  height: 10px;
+}
+
+.control-module-card:hover .module-mini-wave span {
+  background: #ff3b5c;
+  animation: miniWavePulse 0.65s ease-in-out infinite alternate;
+}
+
+.control-module-card:hover .module-mini-wave span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.control-module-card:hover .module-mini-wave span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.control-module-card:hover .module-mini-wave span:nth-child(4) {
+  animation-delay: 80ms;
+}
+
+@keyframes miniWavePulse {
+  from {
+    transform: scaleY(0.6);
+  }
+
+  to {
+    transform: scaleY(1.3);
+  }
+}
+
+.module-body-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.channel-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  color: #ff4d58;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.control-module-card:hover .channel-icon-circle {
+  background: rgba(229, 9, 20, 0.24);
+  border-color: rgba(255, 77, 88, 0.65);
+}
+
+.channel-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-badge {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2px;
+}
+
+.channel-title {
+  font-size: clamp(14px, 1.15vw, 15.5px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+}
+
+.channel-handle {
+  font-family: monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  margin: 0 0 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.channel-action-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ff4d58;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.control-module-card:hover .channel-action-link {
+  color: #ff858d;
+}
+
+.channel-arrow {
+  transition: transform 0.2s ease;
+}
+
+.channel-action-link:hover .channel-arrow {
+  transform: translateX(3px);
+}
+
+.copy-email-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  border-radius: 5px;
+  padding: 2.5px 8px;
+  font-family: monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-email-btn:hover {
+  border-color: rgba(229, 9, 20, 0.6);
+  background: rgba(229, 9, 20, 0.18);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   AVAILABILITY INFORMATION BAR
+   ========================================================================== */
+
+.connect-availability-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: clamp(10px, 1.6vh, 16px);
+  padding: 8px 14px;
+  background: rgba(12, 10, 16, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.avail-label {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.availability-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .control-transceiver-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .connect-availability-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .availability-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 900px),
+(max-height: 700px) {
+  .control-room-layout-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .connect-character-slot {
+    max-width: 280px;
+  }
+
+  #connect {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(56px, 8vh, 72px) 4.5vw clamp(20px, 3vh, 32px) 4.5vw !important;
+  }
+
+  #connect .wrap {
+    max-height: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .radio-static-overlay,
+  .console-led,
+  .radar-sweep-beam,
+  .wf-bar,
+  .module-mini-wave span {
+    animation: none !important;
+  }
+
+  .control-module-card,
+  .connect-availability-bar,
+  .channel-arrow {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .control-module-card,
+  .connect-availability-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}

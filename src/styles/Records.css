@@ -1,0 +1,703 @@
+/* ==========================================================================
+   RECORDS SECTION STYLING (Unified Academic & Experience Zigzag Timeline)
+   Continuous Curved Serpentine SVG Spine with Spotlight "Come & Go" Cards
+   ========================================================================== */
+
+#records {
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: none !important;
+  overflow: visible !important;
+  /* Clears navbar cleanly while keeping timeline immediately visible */
+  padding: clamp(54px, 6.8vh, 70px) 5vw clamp(64px, 10vh, 96px) 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  background-color: #05060c;
+  position: relative;
+}
+
+/* Fallback atmospheric background for records section */
+#records {
+  --fb: radial-gradient(65% 55% at 50% 20%, rgba(229, 9, 20, 0.38), transparent 70%),
+        linear-gradient(#120610, #06050b);
+}
+
+#records .bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: contrast(1.08) saturate(1.15) brightness(1.02);
+  image-rendering: -webkit-optimize-contrast;
+  transform: none !important;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0px,
+    black 120px,
+    black calc(100% - 140px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0px,
+    black 120px,
+    black calc(100% - 140px),
+    transparent 100%
+  );
+}
+
+#records::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 12, 0.92) 0%,
+    rgba(11, 7, 16, 0.72) 12%,
+    rgba(11, 7, 16, 0.72) 85%,
+    rgba(5, 6, 12, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+/* End-of-section snap anchor so the last milestone rests in view before moving to Projects */
+.records-end-snap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  scroll-snap-align: end;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
+#records .wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Backward compatibility invisible anchors */
+.records-compat-anchor {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+.records-layout-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.records-content-wrap {
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================================================================
+   MASTHEAD: Centered Classified Archive Header & Stepper
+   ========================================================================== */
+
+.records-masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.records-masthead .hero-series-badge {
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.records-masthead .hero-title-group {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* Milestone Quick-Hop Stepper */
+.records-milestone-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 10px);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.records-step-pill {
+  background: rgba(20, 15, 30, 0.75);
+  border: 1px solid rgba(255, 0, 60, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: monospace;
+  font-size: 9.5px;
+  color: #9ca3af;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.records-step-pill .step-num {
+  color: #f2a64b;
+  font-weight: 700;
+}
+
+.records-step-pill .step-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.25s ease;
+}
+
+.records-step-pill:hover {
+  border-color: rgba(255, 0, 60, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.records-step-pill.step-active {
+  background: rgba(255, 0, 60, 0.16);
+  border-color: #ff003c;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 60, 0.35);
+}
+
+.records-step-pill.step-active .step-dot {
+  background: #ff003c;
+  box-shadow: 0 0 6px #ff003c;
+}
+
+/* ==========================================================================
+   ZIGZAG TIMELINE WRAPPER & SVG CANVAS
+   ========================================================================== */
+
+.zigzag-timeline-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(4px, 0.6vh, 8px);
+}
+
+/* Full-bleed SVG overlay canvas for the continuous serpentine spine */
+.zigzag-svg-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.zigzag-base-path {
+  fill: none;
+  stroke: rgba(255, 0, 60, 0.15);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+
+.zigzag-progress-path {
+  fill: none;
+  stroke: #ff003c;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 60, 0.75));
+  will-change: stroke-dashoffset;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.zigzag-tracer-head {
+  fill: #ff003c;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 12px #ff003c);
+  transition: opacity 0.25s ease;
+  will-change: cx, cy;
+}
+
+.zigzag-timeline-list {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   ALTERNATING TIMELINE ROWS & SPOTLIGHT CARDS ("Come and Go")
+   ========================================================================== */
+
+.zigzag-row {
+  position: relative;
+  display: flex;
+  width: 100%;
+  /* Spacing between milestones — enough for the spotlight "come & go" but not too much dead space */
+  margin-bottom: clamp(48px, 8vh, 72px);
+}
+
+.zigzag-row:last-child {
+  margin-bottom: 24px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Desktop Alternating Alignments */
+.zigzag-row-left {
+  justify-content: flex-start;
+}
+
+.zigzag-row-right {
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Timeline Cards: Smooth "Come and Go" Transitions
+   -------------------------------------------------------------------------- */
+.zigzag-card {
+  width: calc(50% - 58px);
+  max-width: 460px;
+  background: linear-gradient(145deg, rgba(20, 15, 30, 0.9) 0%, rgba(11, 8, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 0, 60, 0.22);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: clamp(14px, 1.8vh, 18px) clamp(16px, 1.8vw, 22px);
+  position: relative;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.55s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+
+/* Subtle category-differentiated left border styling */
+.row-kind-education .zigzag-card {
+  border-left: 3px solid rgba(245, 158, 11, 0.55);
+}
+
+.row-kind-experience .zigzag-card {
+  border-left: 3px solid rgba(255, 0, 60, 0.55);
+}
+
+/* 1. WAITING BELOW (Has not entered focal spotlight yet) */
+.zigzag-card.card-waiting {
+  opacity: 0;
+  pointer-events: none;
+}
+.zigzag-card.side-left.card-waiting {
+  transform: translateX(-40px) translateY(30px) scale(0.96);
+}
+.zigzag-card.side-right.card-waiting {
+  transform: translateX(40px) translateY(30px) scale(0.96);
+}
+
+/* 2. IN FOCUS (Active in focal spotlight — COMES IN) */
+.zigzag-card.card-in-focus {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  pointer-events: auto;
+  border-color: rgba(255, 0, 60, 0.55);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 0, 60, 0.2);
+  filter: blur(0px);
+}
+
+/* 3. SCROLLED PAST (User scrolled down past this card — FADES OUT) */
+.zigzag-card.card-scrolled-past {
+  opacity: 0;
+  transform: translateY(-40px) scale(0.95);
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.zigzag-card.card-in-focus:hover {
+  border-color: rgba(255, 0, 60, 0.75);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 0, 60, 0.25);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   TIMELINE NODE ANCHORS (Attached to the Serpentine Path)
+   ========================================================================== */
+
+.zigzag-node-anchor {
+  position: absolute;
+  top: 24px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+/* Desktop Node Positions: Staggered at the inner edge of each left/right card
+   so the connecting SVG path forms a wide, smooth serpentine S-curve */
+.zigzag-row-left .zigzag-node-anchor {
+  right: calc(50% + 44px);
+}
+
+.zigzag-row-right .zigzag-node-anchor {
+  left: calc(50% + 44px);
+}
+
+.zigzag-node-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f0a14;
+  border: 2px solid rgba(255, 0, 60, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.zigzag-dot-core {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #71717a;
+  transition: all 0.3s ease;
+}
+
+.zigzag-dot-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.zigzag-step-tag {
+  font-family: monospace;
+  font-size: 8px;
+  color: #71717a;
+  margin-top: 3px;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+/* Active Illuminated State */
+.zigzag-node-dot.node-active {
+  border-color: #ff003c;
+  background: #25060a;
+  box-shadow: 0 0 14px rgba(255, 0, 60, 0.85);
+  transform: scale(1.15);
+}
+
+.zigzag-node-dot.node-active .zigzag-dot-core {
+  background: #ff3b30;
+  box-shadow: 0 0 10px #ff3b30;
+}
+
+.zigzag-node-dot.node-active .zigzag-dot-pulse {
+  border-color: rgba(255, 0, 60, 0.55);
+  animation: nodeRingPulse 2s infinite;
+}
+
+@keyframes nodeRingPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ==========================================================================
+   CARD INTERNAL CONTENT & TYPOGRAPHY
+   ========================================================================== */
+
+.zigzag-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.zigzag-category-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zigzag-category-pill {
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+}
+
+.zigzag-category-pill.cat-edu {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.zigzag-category-pill.cat-exp {
+  color: #ff3b30;
+  background: rgba(255, 0, 60, 0.12);
+  border-color: rgba(255, 0, 60, 0.35);
+}
+
+.zigzag-period-badge {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #f2a64b;
+  letter-spacing: 0.8px;
+}
+
+.zigzag-status-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zigzag-status-tag {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #34d399;
+  letter-spacing: 0.8px;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 1.5px 6.5px;
+  border-radius: 4px;
+}
+
+.zigzag-score-pill {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 1.5px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.zigzag-card-title {
+  font-family: var(--sans), sans-serif;
+  font-size: clamp(13px, 1.15vw, 15.5px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+
+.zigzag-card-org {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin: 0 0 6px 0;
+  font-weight: 500;
+}
+
+.zigzag-details-subline {
+  font-size: 9.5px;
+  color: #a1a1aa;
+  margin-bottom: 6px;
+  font-family: monospace;
+  letter-spacing: 0.4px;
+}
+
+.zigzag-short-desc {
+  font-size: 11.5px;
+  line-height: 1.52;
+  color: #cbd5e1;
+  margin: 0 0 6px 0;
+}
+
+/* Expandable Dossier Panel */
+.zigzag-expanded-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.3s ease;
+}
+
+.zigzag-expanded-panel.panel-open {
+  max-height: 320px;
+  opacity: 1;
+  margin-bottom: 8px;
+}
+
+.zigzag-bullet-list {
+  margin: 6px 0 8px 16px;
+  padding: 0;
+  list-style-type: square;
+}
+
+.zigzag-bullet-item {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.zigzag-expand-btn {
+  background: rgba(255, 0, 60, 0.08);
+  border: 1px solid rgba(255, 0, 60, 0.3);
+  color: #ff3b30;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-bottom: 8px;
+}
+
+.zigzag-expand-btn:hover {
+  background: rgba(255, 0, 60, 0.22);
+  border-color: #ff003c;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 60, 0.3);
+}
+
+/* Chips and Coursework Clusters */
+.zigzag-coursework-group {
+  margin-top: 6px;
+}
+
+.zigzag-group-heading {
+  display: block;
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #a1a1aa;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.zigzag-chips-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.zigzag-chips-cluster.tech-cluster {
+  margin-top: 4px;
+}
+
+.zigzag-chip {
+  padding: 2px 7px;
+  font-size: 9px;
+  letter-spacing: 0.2px;
+}
+
+.zigzag-chip.tag-chip {
+  background: rgba(255, 0, 60, 0.08);
+  border-color: rgba(255, 0, 60, 0.25);
+  color: #ffe4e6;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUTS (Tablet & Mobile Adaptations)
+   ========================================================================== */
+
+/* Tablet (width <= 900px) */
+@media (max-width: 900px) {
+  .zigzag-card {
+    width: calc(50% - 56px);
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+}
+
+/* Mobile Devices (width <= 768px): Compact Single-Column Layout with Left Serpent Spine */
+@media (max-width: 768px) {
+  #records {
+    padding: clamp(52px, 7vh, 68px) 4vw clamp(24px, 4vh, 36px) 4vw !important;
+  }
+
+  .zigzag-row {
+    justify-content: flex-start !important;
+    margin-bottom: 44px;
+  }
+
+  .zigzag-card {
+    width: calc(100% - 46px) !important;
+    max-width: none !important;
+    margin-left: 46px !important;
+    margin-right: 0 !important;
+  }
+
+  /* Nodes anchored on the left side */
+  .zigzag-row-left .zigzag-node-anchor,
+  .zigzag-row-right .zigzag-node-anchor {
+    left: 10px !important;
+    right: auto !important;
+  }
+}
+
+/* Accessibility / Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .zigzag-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .zigzag-progress-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .zigzag-tracer-head {
+    display: none !important;
+  }
+
+  .zigzag-dot-pulse {
+    animation: none !important;
+  }
+}
